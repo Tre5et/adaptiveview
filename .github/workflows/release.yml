@@ -1,6 +1,6 @@
 on:
   release:
-    types: [created]
+    types: [published]
   workflow_dispatch:
 
 jobs:
@@ -19,13 +19,52 @@ jobs:
       - name: Build
         run: gradle build
 
-      - uses: Kir-Antipov/mc-publish@v3.3.1
+      - uses: actions/upload-artifact@v4
         with:
+          name: ridehud-build
+          path: build/libs/*.jar
 
+  publish-github:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: ridehud-build
+          path: build/libs
+      - name: Publish GitHub
+        uses: Kir-Antipov/mc-publish@v3.3.1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+  publish-modrinth:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: ridehud-build
+          path: build/libs
+      - name: Publish Modrinth
+        uses: Kir-Antipov/mc-publish@v3.3.1
+        with:
           modrinth-id: xZvyOrQr
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
 
+  publish-curseforge:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: ridehud-build
+          path: build/libs
+      - name: Publish CurseForge
+        uses: Kir-Antipov/mc-publish@v3.3.1
+        with:
           curseforge-id: 649626
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
 
-          github-token: ${{ secrets.GITHUB_TOKEN }}

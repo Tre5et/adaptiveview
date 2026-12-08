@@ -1,13 +1,15 @@
 package net.treset.adaptiveview.commands;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.PermissionProviderCheck;
 import net.minecraft.server.permissions.Permissions;
 import net.treset.adaptiveview.AdaptiveViewMod;
 import net.treset.adaptiveview.config.Config;
@@ -62,7 +64,7 @@ public class LockCommandHandler {
     }
 
     private int lock(CommandContext<CommandSourceStack> ctx, LockTarget target) {
-        int chunks = IntegerArgumentType.getInteger(ctx, "chunks");
+        int chunks = IntegerArgument.getInteger(ctx, "chunks");
 
         lockManager.lockManually(chunks, target);
 
@@ -71,8 +73,8 @@ public class LockCommandHandler {
     }
 
     private int lockTimeout(CommandContext<CommandSourceStack> ctx, LockTarget target) {
-        int chunks = IntegerArgumentType.getInteger(ctx, "chunks");
-        int ticks = IntegerArgumentType.getInteger(ctx, "ticks");
+        int chunks = IntegerArgument.getInteger(ctx, "chunks");
+        int ticks = IntegerArgument.getInteger(ctx, "ticks");
 
         lockManager.addLocker(new TimeoutLocker(chunks, ticks, target, lockManager));
 
@@ -81,7 +83,7 @@ public class LockCommandHandler {
     }
 
     private int lockPlayerDisconnect(CommandContext<CommandSourceStack> ctx, LockTarget target) {
-        int chunks = IntegerArgumentType.getInteger(ctx, "chunks");
+        int chunks = IntegerArgument.getInteger(ctx, "chunks");
         ServerPlayer player;
         try {
             player = EntityArgument.getPlayer(ctx, "player");
@@ -98,7 +100,7 @@ public class LockCommandHandler {
     }
 
     private int lockPlayerMove(CommandContext<CommandSourceStack> ctx, LockTarget target) {
-        int chunks = IntegerArgumentType.getInteger(ctx, "chunks");
+        int chunks = IntegerArgument.getInteger(ctx, "chunks");
         ServerPlayer player;
         try {
             player = EntityArgument.getPlayer(ctx, "player");
@@ -244,11 +246,11 @@ public class LockCommandHandler {
                         .executes(this::status)
                 )
                 .then(Commands.literal("all")
-                        .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
-                        .then(Commands.argument("chunks", IntegerArgumentType.integer(2, 32))
+                        .requires(new PermissionProviderCheck<>(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
+                        .then(Commands.argument("chunks", IntegerArgument.integer(2, 32))
                                 .executes(this::allChunks)
                                 .then(Commands.literal("timeout")
-                                        .then(Commands.argument("ticks", IntegerArgumentType.integer(1))
+                                        .then(Commands.argument("ticks", IntegerArgument.integer(1))
                                                 .executes(this::allChunksTimeoutTicks)
                                         )
                                 )
@@ -265,11 +267,11 @@ public class LockCommandHandler {
                         )
                 )
                 .then(Commands.literal("view")
-                        .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
-                        .then(Commands.argument("chunks", IntegerArgumentType.integer(2, 32))
+                        .requires(new PermissionProviderCheck<>(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
+                        .then(Commands.argument("chunks", IntegerArgument.integer(2, 32))
                                 .executes(this::viewChunks)
                                 .then(Commands.literal("timeout")
-                                        .then(Commands.argument("ticks", IntegerArgumentType.integer(1))
+                                        .then(Commands.argument("ticks", IntegerArgument.integer(1))
                                                 .executes(this::viewChunksTimeoutTicks)
                                         )
                                 )
@@ -286,11 +288,11 @@ public class LockCommandHandler {
                         )
                 )
                 .then(Commands.literal("simulation")
-                        .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
-                        .then(Commands.argument("chunks", IntegerArgumentType.integer(2, 32))
+                        .requires(new PermissionProviderCheck<>(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
+                        .then(Commands.argument("chunks", IntegerArgument.integer(2, 32))
                                 .executes(this::simChunks)
                                 .then(Commands.literal("timeout")
-                                        .then(Commands.argument("ticks", IntegerArgumentType.integer(1))
+                                        .then(Commands.argument("ticks", IntegerArgument.integer(1))
                                                 .executes(this::simChunksTimeoutTicks)
                                         )
                                 )
@@ -308,7 +310,7 @@ public class LockCommandHandler {
                 )
         )
         .then(Commands.literal("unlock")
-                .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                .requires(new PermissionProviderCheck<>(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                 .executes(this::status)
                 .then(Commands.literal("all")
                         .executes(this::unlockAll)

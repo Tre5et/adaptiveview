@@ -25,6 +25,7 @@ public class Config {
     private int maxSimDistance;
     private int minSimDistance;
     private boolean allowOnClient;
+    private boolean preventClientChunkReloading;
     @SerializedName("broadcast_to_ops")
     @Expose(serialize = false)
     private boolean deprecatedBroadcastToOps;
@@ -39,7 +40,7 @@ public class Config {
     private transient boolean simLocked = false;
     private transient boolean chunkTickingLocked = false;
 
-    public Config(int updateRate, int maxViewDistance, int minViewDistance, int maxSimDistance, int minSimDistance, boolean allowOnClient, BroadcastLevel broadcastChangesDefault, ArrayList<String> broadcastChanges, BroadcastLevel broadcastLockDefault, ArrayList<String> broadcastLock, ArrayList<Rule> rules) {
+    public Config(int updateRate, int maxViewDistance, int minViewDistance, int maxSimDistance, int minSimDistance, boolean allowOnClient,boolean preventClientChunkReloading, BroadcastLevel broadcastChangesDefault, ArrayList<String> broadcastChanges, BroadcastLevel broadcastLockDefault, ArrayList<String> broadcastLock, ArrayList<Rule> rules) {
         this.updateRate = updateRate;
         this.maxViewDistance = maxViewDistance;
         this.minViewDistance = minViewDistance;
@@ -51,6 +52,7 @@ public class Config {
         this.broadcastChanges = broadcastChanges;
         this.broadcastLockDefault = broadcastLockDefault;
         this.broadcastLock = broadcastLock;
+        this.preventClientChunkReloading = preventClientChunkReloading;
     }
 
     public static Config generic() {
@@ -61,6 +63,7 @@ public class Config {
             20,
             4,
             false,
+            true,
             BroadcastLevel.NONE,
             new ArrayList<>(),
             BroadcastLevel.OPS,
@@ -198,6 +201,7 @@ public class Config {
             oldConfig.getMaxViewDistance(),
             oldConfig.getMinViewDistance(),
             oldConfig.isOverrideClient(),
+            false,
             BroadcastLevel.NONE,
             new ArrayList<>(),
             BroadcastLevel.OPS,
@@ -349,6 +353,8 @@ public class Config {
     public boolean isAllowOnClient() {
         return allowOnClient;
     }
+    public boolean enabledPreventClientChunkReloading() {return preventClientChunkReloading;}
+    public void setPreventClientChunkReloading(boolean newVal) {this.preventClientChunkReloading = newVal;}
 
     public void setAllowOnClient(boolean allowOnClient) {
         this.allowOnClient = allowOnClient;

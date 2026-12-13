@@ -353,15 +353,17 @@ public class Config {
     public boolean isAllowOnClient() {
         return allowOnClient;
     }
-    public boolean enabledPreventClientChunkReloading() {
-        return preventClientChunkReloading;
-    }
-    public void setPreventClientChunkReloading(boolean preventClientChunkReloading) {
-        this.preventClientChunkReloading = preventClientChunkReloading;
-    }
 
     public void setAllowOnClient(boolean allowOnClient) {
         this.allowOnClient = allowOnClient;
+    }
+
+    public boolean isPreventClientChunkReloading() {
+        return preventClientChunkReloading;
+    }
+
+    public void setPreventClientChunkReloading(boolean preventClientChunkReloading) {
+        this.preventClientChunkReloading = preventClientChunkReloading;
     }
 
     public BroadcastLevel getBroadcastChangesDefault() {

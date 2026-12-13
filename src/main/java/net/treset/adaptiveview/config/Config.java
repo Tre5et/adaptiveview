@@ -40,7 +40,7 @@ public class Config {
     private transient boolean simLocked = false;
     private transient boolean chunkTickingLocked = false;
 
-    public Config(int updateRate, int maxViewDistance, int minViewDistance, int maxSimDistance, int minSimDistance, boolean allowOnClient,boolean preventClientChunkReloading, BroadcastLevel broadcastChangesDefault, ArrayList<String> broadcastChanges, BroadcastLevel broadcastLockDefault, ArrayList<String> broadcastLock, ArrayList<Rule> rules) {
+    public Config(int updateRate, int maxViewDistance, int minViewDistance, int maxSimDistance, int minSimDistance, boolean allowOnClient, boolean preventClientChunkReloading, BroadcastLevel broadcastChangesDefault, ArrayList<String> broadcastChanges, BroadcastLevel broadcastLockDefault, ArrayList<String> broadcastLock, ArrayList<Rule> rules) {
         this.updateRate = updateRate;
         this.maxViewDistance = maxViewDistance;
         this.minViewDistance = minViewDistance;
@@ -353,8 +353,12 @@ public class Config {
     public boolean isAllowOnClient() {
         return allowOnClient;
     }
-    public boolean enabledPreventClientChunkReloading() {return preventClientChunkReloading;}
-    public void setPreventClientChunkReloading(boolean newVal) {this.preventClientChunkReloading = newVal;}
+    public boolean enabledPreventClientChunkReloading() {
+        return preventClientChunkReloading;
+    }
+    public void setPreventClientChunkReloading(boolean preventClientChunkReloading) {
+        this.preventClientChunkReloading = preventClientChunkReloading;
+    }
 
     public void setAllowOnClient(boolean allowOnClient) {
         this.allowOnClient = allowOnClient;

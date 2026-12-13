@@ -16,6 +16,6 @@ public abstract class PlayerListMixin {
                     target = "Lnet/minecraft/server/players/PlayerList;broadcastAll(Lnet/minecraft/network/protocol/Packet;)V"
             ))
     public boolean redirectBroadcastAll(PlayerList instance, Packet<?> packet) {
-        return !AdaptiveViewMod.getConfig().enabledPreventClientChunkReloading();
+        return !AdaptiveViewMod.getConfig().isPreventClientChunkReloading();
     }
 }

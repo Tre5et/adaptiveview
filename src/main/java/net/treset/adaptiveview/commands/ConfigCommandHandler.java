@@ -57,7 +57,7 @@ public class ConfigCommandHandler {
 
 
     public int preventClientChunkReloading(CommandContext<CommandSourceStack> ctx){
-        TextTools.replyFormatted(ctx, "Prevent Client Chunk Reloading is set to $b%s", config.enabledPreventClientChunkReloading());
+        TextTools.replyFormatted(ctx, "Prevent Client Chunk Reloading is set to $b%s", config.isPreventClientChunkReloading());
         return 1;
     }
 
@@ -66,7 +66,7 @@ public class ConfigCommandHandler {
         boolean enabled = ctx.getArgument("enabled", Boolean.class);
         config.setPreventClientChunkReloading(enabled);
         config.save();
-        TextTools.replyFormatted(ctx, "Set Prevent Client Chunk Reloading to $b%s", config.enabledPreventClientChunkReloading());
+        TextTools.replyFormatted(ctx, "Set Prevent Client Chunk Reloading to $b%s", config.isPreventClientChunkReloading());
         return 1;
     }
 

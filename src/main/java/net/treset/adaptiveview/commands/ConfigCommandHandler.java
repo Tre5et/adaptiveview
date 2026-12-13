@@ -4,6 +4,7 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.server.permissions.PermissionCheck;
@@ -51,6 +52,21 @@ public class ConfigCommandHandler {
 
     public int updateRate(CommandContext<CommandSourceStack> ctx) {
         TextTools.replyFormatted(ctx, "Update Rate: $b%s ticks", config.getUpdateRate());
+        return 1;
+    }
+
+
+    public int preventClientChunkReloading(CommandContext<CommandSourceStack> ctx){
+        TextTools.replyFormatted(ctx, "Prevent Client Chunk Reloading is set to $b%s", config.enabledPreventClientChunkReloading());
+        return 1;
+    }
+
+
+    public int setPreventClientChunkReloading(CommandContext<CommandSourceStack> ctx){
+        boolean enabled = ctx.getArgument("enabled", Boolean.class);
+        config.setPreventClientChunkReloading(enabled);
+        config.save();
+        TextTools.replyFormatted(ctx, "Set Prevent Client Chunk Reloading to $b%s", config.enabledPreventClientChunkReloading());
         return 1;
     }
 
@@ -623,6 +639,12 @@ public class ConfigCommandHandler {
                         .executes(this::minView)
                         .then(Commands.argument("chunks", IntegerArgument.integer(2, 32))
                                 .executes(this::setMinView)
+                        )
+                )
+                .then(Commands.literal("prevent-client-chunk-reloading")
+                        .executes(this::preventClientChunkReloading)
+                        .then(Commands.argument("enabled", BooleanArgument.bool())
+                                .executes(this::setPreventClientChunkReloading)
                         )
                 )
                 .then(Commands.literal("max-simulation-distance")

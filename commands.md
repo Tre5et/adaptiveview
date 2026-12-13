@@ -96,6 +96,9 @@ adaptiveview
 |   config
 |   |   status
 |   |   reload
+|   |   prevent-client-chunk-reloading
+|   |   |   true
+|   |   |   false
 |   |   broadcast-changes
 |   |   |   none
 |   |   |   ops
